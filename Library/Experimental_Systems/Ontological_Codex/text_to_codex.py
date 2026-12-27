@@ -129,8 +129,10 @@ def token_quat(source, token_str, token_id):
 
 # --------------------------------------------------------------------------- #
 # 64-bit SHD-CCP packet (Einstein-tile layout from the diagrams)
-#   63-48 Payload Scaler FP16 | 47-43 Freq(5) | 42-40 Spin(3) | 39-36 Form(4)
+#   63-60 Form(4) | 59-44 Payload Scaler FP16 | 43-39 Freq(5) | 38-36 Spin(3)
 #   35-33 Amp(3) | 32 Parity(1) | 31-24 W | 23-16 X | 15-8 Y | 7-0 Z   (FP8 E4M3)
+# The Form ID sits at bits 60-63 in every BioChain word (SHD-CCP decision D1). It was at
+# 36-39 here until 2026-12-27, with the three fields above it four bits higher.
 # --------------------------------------------------------------------------- #
 def f32_e4m3(f):
     if f == 0: return 0
@@ -157,13 +159,13 @@ def pack(q, scaler=1.0, form=0, freq=0, spin=0, amp=0):
     qn = qf(q)
     w,x,y,z = (f32_e4m3(c) for c in qn)
     par = (bin(w ^ x ^ y ^ z).count('1')) & 1
-    p = ((f16(scaler) & 0xFFFF) << 48) | ((freq & 0x1F) << 43) | ((spin & 0x7) << 40) \
-        | ((form & 0xF) << 36) | ((amp & 0x7) << 33) | (par << 32) \
+    p = ((form & 0xF) << 60) | ((f16(scaler) & 0xFFFF) << 44) | ((freq & 0x1F) << 39) \
+        | ((spin & 0x7) << 36) | ((amp & 0x7) << 33) | (par << 32) \
         | (w << 24) | (x << 16) | (y << 8) | z
     return p
 
 def unpack(p):
-    form = (p >> 36) & 0xF; par = (p >> 32) & 1
+    form = (p >> 60) & 0xF; par = (p >> 32) & 1
     w,x,y,z = (p >> 24) & 0xFF, (p >> 16) & 0xFF, (p >> 8) & 0xFF, p & 0xFF
     par_ok = ((bin(w ^ x ^ y ^ z).count('1')) & 1) == par
     q = (e4m3_f32(w), e4m3_f32(x), e4m3_f32(y), e4m3_f32(z))

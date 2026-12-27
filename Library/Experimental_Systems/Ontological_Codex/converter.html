@@ -102,8 +102,8 @@
       <div class="kv"><span id="nd-info">click a node</span><span class="mono" id="nd-err">—</span></div>
       <div class="bits" id="bits"></div>
       <div class="legend">
-        <span><i class="lg-scaler"></i>scaler</span><span><i class="lg-freq"></i>freq</span><span><i class="lg-spin"></i>spin</span>
-        <span><i class="lg-form"></i>form</span><span><i class="lg-amp"></i>amp</span><span><i class="lg-par"></i>parity</span>
+        <span><i class="lg-form"></i>form</span><span><i class="lg-scaler"></i>scaler</span><span><i class="lg-freq"></i>freq</span><span><i class="lg-spin"></i>spin</span>
+        <span><i class="lg-amp"></i>amp</span><span><i class="lg-par"></i>parity</span>
         <span><i class="lg-w"></i>W</span><span><i class="lg-x"></i>X</span><span><i class="lg-y"></i>Y</span><span><i class="lg-z"></i>Z</span>
       </div>
 
@@ -181,7 +181,7 @@ function f16(f){if(f===0)return 0;const sign=f<0?0x8000:0;f=Math.abs(f);const e=
 function pc(n){n>>>=0;let c=0;while(n){c+=n&1;n>>>=1;}return c;}
 function pack(q,scaler=1,form=0,freq=0,spin=0,amp=0){const w=f32e4m3(q[0]),x=f32e4m3(q[1]),y=f32e4m3(q[2]),z=f32e4m3(q[3]);
   const par=pc(w^x^y^z)&1;
-  return (BigInt(f16(scaler)&0xFFFF)<<48n)|(BigInt(freq&0x1F)<<43n)|(BigInt(spin&7)<<40n)|(BigInt(form&0xF)<<36n)|(BigInt(amp&7)<<33n)|(BigInt(par)<<32n)|(BigInt(w)<<24n)|(BigInt(x)<<16n)|(BigInt(y)<<8n)|BigInt(z);}
+  return (BigInt(form&0xF)<<60n)|(BigInt(f16(scaler)&0xFFFF)<<44n)|(BigInt(freq&0x1F)<<39n)|(BigInt(spin&7)<<36n)|(BigInt(amp&7)<<33n)|(BigInt(par)<<32n)|(BigInt(w)<<24n)|(BigInt(x)<<16n)|(BigInt(y)<<8n)|BigInt(z);}
 function unpack(p){const w=Number((p>>24n)&0xFFn),x=Number((p>>16n)&0xFFn),y=Number((p>>8n)&0xFFn),z=Number(p&0xFFn);
   const par=Number((p>>32n)&1n);const parOk=(pc(w^x^y^z)&1)===par;return {q:qnorm([e4m3f(w),e4m3f(x),e4m3f(y),e4m3f(z)]),parOk};}
 function correction(q){return q.map(c=>c-e4m3f(f32e4m3(c)));}
@@ -270,8 +270,8 @@ function onPick(ev){if(!glReady||!nodesMesh)return;const r=ren.domElement.getBou
 const $=id=>document.getElementById(id);
 function cap(h){$('cap').innerHTML=h;}
 function fieldOf(bit){ // bit 63..0
-  if(bit>=48)return 'lg-scaler'; if(bit>=43)return 'lg-freq'; if(bit>=40)return 'lg-spin';
-  if(bit>=36)return 'lg-form'; if(bit>=33)return 'lg-amp'; if(bit===32)return 'lg-par';
+  if(bit>=60)return 'lg-form'; if(bit>=44)return 'lg-scaler'; if(bit>=39)return 'lg-freq';
+  if(bit>=36)return 'lg-spin'; if(bit>=33)return 'lg-amp'; if(bit===32)return 'lg-par';
   if(bit>=24)return 'lg-w'; if(bit>=16)return 'lg-x'; if(bit>=8)return 'lg-y'; return 'lg-z';
 }
 function computePacking(){

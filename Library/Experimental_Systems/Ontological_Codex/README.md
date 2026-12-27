@@ -89,6 +89,11 @@ high-entropy — the **outer scale stays lossless**, but middle/inner SLERP reco
 random-source regime). Locally-correlated embeddings would compress the geometry better; the key stream
 keeps the text exact either way. The packet parity bit is checked on every decode.
 
+**Packet layout.** Form 60–63, FP16 scaler 44–59, freq 39–43, spin 36–38, amp 33–35, parity 32 (over the core only),
+and the FP8 W, X, Y, Z core in 0–31. The Form ID moved here from bits 36–39 on 2026-12-27, by
+[SHD-CCP decision D1](https://github.com/BioChainAI/SHD-CCP/tree/main/decisions/D1-form-id-position), so every BioChain
+word has its Form in the first hex digit. The fields that were above it moved down four bits; nothing else changed.
+
 ```bash
 python3 text_to_codex.py        # text→packets→codex; text-exact, lossy-vs-corrected, the dial
 ```
