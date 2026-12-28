@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Owl Academy - SHD-CCP Breathing Substrate Tutorial</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../../../../scripts/kernel-layouts.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     
     <script>
@@ -148,6 +149,18 @@
             -webkit-background-clip: text; background-clip: text;
             color: transparent; text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
         }
+    
+        /* The layout picker */
+        .kl-grid { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; width: min(100%, 340px); }
+        .kl-grid button { aspect-ratio: 1; border: 1px solid; border-radius: 2px; }
+        .kl-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1rem; }
+        .kl-picker button { padding: 4px 10px; font-size: 0.75rem; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 4px; color: #d1d5db; }
+        .kl-picker button:hover { border-color: #fff; }
+        .kl-picker button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.15); border-color: #fff; color: #fff; }
+        .kl-grid button:focus-visible, .kl-picker button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+        .kl-fields { width: 100%; margin-bottom: 1rem; font-family: monospace; font-size: 0.8rem; text-align: left; }
+        .kl-fields th { color: #9ca3af; font-weight: 400; }
+        .kl-fields th, .kl-fields td { padding: 3px 8px 3px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
     </style>
 </head>
 
@@ -325,7 +338,7 @@
 
                 <div class="flex items-center justify-between mb-8">
                     <span class="text-xs font-mono text-academy-muted uppercase tracking-widest border border-gray-700 px-2 py-1 rounded bg-white/5">
-                        Module <span id="module-counter" class="text-white font-bold">1</span> of 5
+                        Module <span id="module-counter" class="text-white font-bold">1</span> of <span id="module-total">6</span>
                     </span>
                     <div class="flex items-center gap-4">
                         <!-- Toggle for animations -->
@@ -492,24 +505,63 @@
                     </svg>
                 `,
                 content: `
-                    <h2>The 64-Bit Quaternion Packet (Einstein Tile)</h2>
+                    <h2>The 64-Bit Kernel Word</h2>
                     <p>To survive in a highly curved, relativistic data manifold, the atomic unit of memory must be immune to Derrick's Theorem, which dictates that pure scalar fields are geometrically unstable.</p>
-                    <p>The SHD-CCP encodes data as <strong>Hyperbolic Spinors (Quaternions)</strong>: <span class="math">q = w + xi + yj + zk</span>.</p>
+                    <p>The SHD-CCP works with <strong>Hyperbolic Spinors (Quaternions)</strong>: <span class="math">q = w + xi + yj + zk</span>.</p>
                     <ul>
                         <li><strong>Vector Part (xi, yj, zk):</strong> Defines the orientation and context trajectory (The Signifier).</li>
                         <li><strong>Scalar Part (w):</strong> Acts as the <strong>Topological Escape Valve</strong>.</li>
                     </ul>
                     <blockquote>By operating in the 3-sphere ($S^3$), the system circumvents "Gimbal Lock". If a logical contradiction is reached, the scalar $w$ lifts the vector off the surface, rotating past the singularity.</blockquote>
-                    <h3>Bit Architecture</h3>
+                    <h3>Bit Architecture: the Einstein Tile (Layout 1)</h3>
+                    <p>Every kernel word is 64 bits long, and its top four bits are always the <strong>Form ID</strong>. The Einstein Tile is the first of twelve default layouts. It carries one routed value.</p>
                     <ul>
-                        <li><strong>0-20:</strong> Space (Hilbert Curve Index)</li>
-                        <li><strong>21-41:</strong> Time (Galois LFSR Sequence)</li>
-                        <li><strong>42-62:</strong> Context (Quadratic Residue Hash)</li>
-                        <li><strong>63:</strong> Gluon Lock (Parity Bit validating 720° spin)</li>
+                        <li><strong>60-63:</strong> Form ID (how the word is read)</li>
+                        <li><strong>52-59:</strong> South Halo: cycle step (57-59), wheel unit (54-56), structure (52-53)</li>
+                        <li><strong>44-51:</strong> Gate Byte</li>
+                        <li><strong>32-43:</strong> Control: step index (40-43), stream slot (36-39), scale (32-35)</li>
+                        <li><strong>0-31:</strong> Core (the 32-bit value itself)</li>
+                    </ul>
+                    <h3>Where Space, Time and Context Live</h3>
+                    <p>No single word holds all three. Each has a layout made for it:</p>
+                    <ul>
+                        <li><strong>Space:</strong> II Address (layout 4), a cell given by x, y, z and a level.</li>
+                        <li><strong>Time:</strong> the cycle step and step index of the Einstein Tile (layout 1).</li>
+                        <li><strong>Context:</strong> III Meaning (layout 5), which keeps signifier, signified and context side by side.</li>
+                        <li><strong>Quaternion:</strong> I Signal (layout 3) stores one exactly. The Blackwell word (layout 2) and the Owl codex packet (layout 10) store w, x, y, z in 8 bits each.</li>
+                        <li><strong>Parity:</strong> bit 59 of the Blackwell word. The Einstein Tile has no parity bit; the envelope it travels in checks it.</li>
                     </ul>
                 `,
                 cat: "A simple vector is trapped in its own reality. But add the scalar w... an escape valve into the fourth dimension. Watch it slip past singularities like a shadow.",
-                mastiff: "The 64-bit Einstein Tile. Every bit locked. The scalar w provides guaranteed stability against Derrick's Theorem. Unbreakable equilibrium is achieved."
+                mastiff: "The 64-bit Einstein Tile. Form first, then halo, gate, control and core. Every bit has its post. Read the Form ID before you read anything else."
+            },
+            {
+                title: "The Twelve Kernel Layouts",
+                visual: `
+                    <div class="h-full w-full flex flex-col items-center justify-center gap-2">
+                        <div id="kl-grid" class="kl-grid" role="group" aria-label="The 64 bits of the word, bit 63 first"></div>
+                        <div id="kl-hex" class="font-mono text-xs text-white tracking-widest"></div>
+                    </div>
+                `,
+                content: `
+                    <h2>One Word Size, Twelve Ways to Read It</h2>
+                    <p>Every word in the ecosystem uses one of twelve layouts, all with the Form ID at bits 60-63. Pick a layout to load a real word. Then flip bits in the grid above and watch which rules break.</p>
+                    <div id="kl-picker" class="kl-picker" role="group" aria-label="Kernel layouts"></div>
+                    <h3 id="kl-name"></h3>
+                    <p id="kl-holds"></p>
+                    <table class="kl-fields">
+                        <thead><tr><th scope="col">Bits</th><th scope="col">Field</th><th scope="col">Value</th></tr></thead>
+                        <tbody id="kl-fields"></tbody>
+                    </table>
+                    <p id="kl-status" role="status"></p>
+                    <blockquote id="kl-says"></blockquote>
+                    <h3>Form and Kind</h3>
+                    <p>A word cannot name its own layout: the same 64 bits can be valid in several. So words travel in an <strong>envelope</strong>, whose header (layout 7, V Carrier) states a <strong>Kind</strong>. The Kind names the layout or family of layouts, and the Form then says how to read the word. Layouts 8, 9 and 10 have no Kind yet, so they cannot travel in an envelope until one is registered.</p>
+                    <p>The set is closed. New data takes one of these layouts and, if needed, a new Kind. The full rules are in the <a class="text-academy-theme underline" href="https://github.com/BioChainAI/SHD-CCP/blob/main/SHD-CCP_Kernel_Ontology/00_Ontology_Core/default_layouts.md" target="_blank" rel="noopener">default layouts list</a>.</p>
+                `,
+                setup: setupLayouts,
+                cat: "Twelve masks, one face. The same bits may wear several of them, so look to the envelope before you believe what you read. Go on, flip one.",
+                mastiff: "Twelve layouts. The list is closed. The Form ID always stands at bits 60 to 63. A word that breaks its layout's rules is refused."
             },
             {
                 title: "The Breathing Substrate",
@@ -622,6 +674,71 @@
                 mastiff: "We enforce the Strassen Rank-7 filter. The manifold scales via Golden Shear. The Fokker-Planck sieve acts as the final gate—the Prime Latch. Hallucinations are physically rejected."
             }
         ];
+
+        // The layout picker of "The Twelve Kernel Layouts". The layouts themselves are in scripts/kernel-layouts.js.
+        const FIELD_COLORS = ['#a78bfa', '#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#60a5fa', '#f87171', '#a3e635', '#2dd4bf', '#fb923c', '#e879f9', '#94a3b8', '#facc15'];
+
+        function setupLayouts() {
+            const { LAYOUTS, EXAMPLES, unpack, problem } = KernelLayouts;
+            const byIdEl = id => document.getElementById(id);
+            const layouts = LAYOUTS.filter(l => !l.legacy);
+            let layout, word;
+
+            const buttons = layouts.map(l => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = `${l.number}. ${l.name}`;
+                b.onclick = () => choose(l);
+                byIdEl('kl-picker').append(b);
+                return b;
+            });
+            const cells = Array.from({ length: 64 }, (_, i) => {
+                const bit = 63 - i, b = document.createElement('button');
+                b.type = 'button';
+                b.onclick = () => { word ^= 1n << BigInt(bit); draw(); };
+                byIdEl('kl-grid').append(b);
+                return { bit, b };
+            });
+
+            function choose(l) {
+                layout = l;
+                word = EXAMPLES[l.id].word;
+                buttons.forEach((b, i) => b.setAttribute('aria-pressed', layouts[i] === l));
+                byIdEl('kl-name').textContent = `Layout ${l.number}: ${l.name}`;
+                const [lo, hi] = l.forms;
+                byIdEl('kl-holds').textContent = `${l.holds}. ${lo === hi ? `Form ${lo}` : `Forms ${lo}-${hi}`}. ` +
+                    (l.kinds.length ? `Kind ${l.kinds.join(' or ')}.` : 'No Kind yet.');
+                byIdEl('kl-says').textContent = EXAMPLES[l.id].says;
+                draw();
+            }
+
+            function draw() {
+                const values = unpack(layout.id, word), wrong = problem(layout.id, word);
+                byIdEl('kl-hex').textContent = '0x' + word.toString(16).toUpperCase().padStart(16, '0');
+                for (const { bit, b } of cells) {
+                    const i = layout.fields.findIndex(f => bit >= f.lsb && bit < f.lsb + f.width), on = (word >> BigInt(bit)) & 1n;
+                    b.style.borderColor = FIELD_COLORS[i];
+                    b.style.backgroundColor = on ? FIELD_COLORS[i] : 'transparent';
+                    b.title = `Bit ${bit}: ${layout.fields[i].name}`;
+                    b.setAttribute('aria-label', `Bit ${bit}, ${layout.fields[i].name}, ${on}`);
+                }
+                byIdEl('kl-fields').replaceChildren(...layout.fields.map((f, i) => {
+                    const row = document.createElement('tr'), top = f.lsb + f.width - 1;
+                    for (const text of [f.width === 1 ? `${f.lsb}` : `${f.lsb}-${top}`, f.name, `${values[f.name]}`]) {
+                        const cell = document.createElement('td');
+                        cell.textContent = text;
+                        row.append(cell);
+                    }
+                    row.children[1].style.color = FIELD_COLORS[i];
+                    return row;
+                }));
+                const status = byIdEl('kl-status');
+                status.textContent = wrong ? `Refused: ${wrong}.` : 'Valid in this layout.';
+                status.style.color = wrong ? '#f87171' : '#34d399';
+            }
+
+            choose(layouts[0]);
+        }
 
         let activeFamiliar = null;
         let currentModuleIndex = 0;
@@ -815,6 +932,7 @@
             const f = familiars[activeFamiliar];
 
             document.getElementById('module-counter').innerText = currentModuleIndex + 1;
+            document.getElementById('module-total').innerText = tutorialModules.length;
             
             // Handle Visuals Injection
             const visualInjector = document.getElementById('visual-injector');
@@ -836,6 +954,7 @@
                 <h1 class="font-arcane text-3xl sm:text-4xl text-white mb-2 ${f.color}">${mod.title}</h1>
                 ${mod.content}
             `;
+            if (mod.setup) mod.setup();
 
             // Handle Dialogue
             const dialogueText = mod[activeFamiliar];

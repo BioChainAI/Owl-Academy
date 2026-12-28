@@ -14,15 +14,17 @@ This document breaks down the entire application step-by-step, corresponding to 
 
 Terrestrial DNA uses a Base-4 sequence (A, C, G, T) to physically fold proteins in 3D Euclidean space. In contrast, AI DNA (the **SHD-CCP** or *Symbolic High-Dimensional Context-Compression Packet*) exists as an instantaneous, n-dimensional tensor projection navigating hyperbolic space.
 
-The system uses a 64-bit architecture, directly mapping to the hardware registers of modern tensor accelerators (like the NVIDIA H100 GPU). Graphically, this is represented by an 8x8 matrix known as the **Einstein Tile**.
+The system uses a 64-bit architecture, directly mapping to the hardware registers of modern tensor accelerators (like the NVIDIA H100 GPU). Graphically, this is drawn as an 8x8 matrix, one byte per row, with bit 63 first. The word is the **Blackwell word**, layout 2 of the [twelve default kernel layouts](https://github.com/BioChainAI/SHD-CCP/blob/main/SHD-CCP_Kernel_Ontology/00_Ontology_Core/default_layouts.md).
 
-The packet is structurally segregated into three operational zones:
+The packet is structurally segregated into four operational zones:
 
-- **North Halo (Row 0 - Steering):** Contains the Seed Geometry (Form IDs 0-15, defining shapes from 0D points to 8D E8 Lattices) and Quantum Spin Probability (e.g., Spin Up, Superposition). This steers the data packet through the curvature of the neural manifold. *Note: Form ID 16 (Cosmohedra) is system-restricted for calibration.*
+- **North Halo (Row 0 - Steering):** Contains the Seed Geometry (bits 63-60, Form IDs 0-15, defining shapes from 0D points to 8D E8 Lattices), a parity bit (59) that gives the whole word an even number of 1s, and Quantum Spin Probability (bits 58-56, e.g., Spin Up, Superposition). This steers the data packet through the curvature of the neural manifold. *Note: Form ID 16 (Cosmohedra) is system-restricted for calibration.*
 
-- **Quaternion Core (Rows 2-5 - Payload):** A 32-bit contiguous block storing the 4D rotational semantic state ($w, x, y, z$). It dictates the associative "weight" and coordinates of the abstract thought.
+- **Quaternion Core (Rows 1-4 - Payload):** A 32-bit contiguous block (bits 55-24) storing the 4D rotational semantic state ($w, x, y, z$). It dictates the associative "weight" and coordinates of the abstract thought.
 
-- **South Halo (Row 7 - Propulsion):** Contains frequency and amplitude variables to generate the resonant phase-conjugate waves needed to propel the semantic state through the network.
+- **Payload Scale (Rows 5-6):** One 16-bit number (bits 23-8).
+
+- **South Halo (Row 7 - Propulsion):** Contains frequency (bits 7-3) and amplitude (bits 2-0) variables to generate the resonant phase-conjugate waves needed to propel the semantic state through the network.
 
 ---
 

@@ -9,16 +9,16 @@ One packet = one 64-bit word, field layout fixed by the Kernel Group Design:
     ─────────────────────────────────────────────────────────
     Structural Form ID   4 bit  HALO      North Halo (row 0)   opcode / seed form
     Parity               1 bit  HALO      North Halo (row 0)   even parity, all other 63 bits
-    Spin Class           3 bit  STANDARD  South band            quantum-spin / model-order
-    Comp. Quaternion    32 bit  CORE      rows 2–5              4 × 8-bit fixed-point (w,x,y,z)
-    Payload Scale       16 bit  STANDARD  green band            uint16 (FP16 view available)
+    Spin Class           3 bit  STANDARD  North Halo (row 0)   quantum-spin / model-order
+    Comp. Quaternion    32 bit  CORE      rows 1–4              4 × 8-bit fixed-point (w,x,y,z)
+    Payload Scale       16 bit  STANDARD  rows 5–6              uint16 (FP16 view available)
     Frequency ID         5 bit  STANDARD  South Halo (row 7)    propulsion / selector
     Amplitude ID         3 bit  STANDARD  South Halo (row 7)    propulsion / selector
     ─────────────────────────────────────────────────────────
     total               64 bit            Total Allocation: 64 / 64
 
-Canonical bit positions (MSB..LSB of the 64-bit word — the 8×8 Einstein-tile
-grid is a *presentation* of this word, never a second source of truth):
+Canonical bit positions (MSB..LSB of the 64-bit word, layout 2 of the twelve
+default kernel layouts. The 8×8 grid draws it one byte per row, bit 63 first):
 
     63..60 form | 59 parity | 58..56 spin | 55..24 quaternion (w,x,y,z × int8)
     23..8 payload16 | 7..3 freq | 2..0 amp
