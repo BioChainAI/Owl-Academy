@@ -128,8 +128,9 @@ Tier 3  SPIRE CORE (quorum)   full lossless replay · twin attunement bench
       </div>
       <div class="kinfo" id="kinfo">
         <h3>Total Allocation: 64 / 64 bits</h3>
-        <p>One packet = one 64-bit word. The 8×8 Einstein-tile grid is a <em>presentation</em> of the word —
-        canonical bit positions are the single source of truth:
+        <p>One packet = one 64-bit word. It is the Blackwell word, layout 2 of the
+        <a href="https://github.com/BioChainAI/SHD-CCP/blob/main/SHD-CCP_Kernel_Ontology/00_Ontology_Core/default_layouts.md">twelve
+        default kernel layouts</a>. The 8×8 grid draws it one byte per row, bit 63 first:
         <code>63..60 form · 59 parity · 58..56 spin · 55..24 quaternion · 23..8 payload · 7..3 freq · 2..0 amp</code>.</p>
         <p>Protocol law: quaternion components are exact fixed-point (<code>code/127</code>, −128 forbidden);
         consensus reads raw integers (the FP16 payload view is display-only); even parity over the other 63 bits —
@@ -224,11 +225,10 @@ const FIELDS = {
           desc:'South-halo propulsion / selector field. Low checksum split in crystallization packets.'},
 };
 const LAYOUT = [
-  'form','form','form','form','parity','pay','pay','pay',
-  'pay','pay','pay','pay','pay','pay','pay','pay',
+  'form','form','form','form','parity','spin','spin','spin',
   ...Array(32).fill('quat'),
-  'pay','pay','pay','pay','pay','freq','freq','freq',
-  'freq','freq','spin','spin','spin','amp','amp','amp',
+  ...Array(16).fill('pay'),
+  'freq','freq','freq','freq','freq','amp','amp','amp',
 ];
 const grid = document.getElementById('kgrid'), info = document.getElementById('kinfo');
 LAYOUT.forEach(f => {
