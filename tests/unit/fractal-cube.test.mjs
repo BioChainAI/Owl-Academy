@@ -203,11 +203,18 @@ test("the fourth stream P1 ^ P2 ^ P3 is a check, not data: it is always a valid 
   assert.deepEqual(always, [1, 2, 3, 4, 5, 6, 7, 8, 10]);
 });
 
-test("ingest: the Kind picks the layout, layouts without one and the legacy tile are refused, and a zeroed word is not an error mark", () => {
+test("ingest: the Kind picks the layout, an RFC 01 tile enters as an Einstein tile, the legacy tile is refused, and a zeroed word is not an error mark", () => {
   assert.equal(C.layoutOfWord(9, EXAMPLES["einstein-tile"].word), "einstein-tile");
   assert.equal(C.layoutOfWord(3, EXAMPLES["blackwell-word"].word), "blackwell-word");
   for (const id of ["signal", "address", "meaning", "memory", "carrier"]) assert.deepEqual(C.admit(1, [EXAMPLES[id].word]), [id]);
   for (const id of ["style-word", "style-link"]) assert.deepEqual(C.admit(10, [EXAMPLES[id].word]), [id]);
+  for (let n = 0; n < 500; n++) { // an RFC 01 tile enters under Kind 9: same Form and South Halo, and no bit is lost
+    const w = randomWord("rfc01-tile"), tile = unpack("einstein-tile", w), open = unpack("rfc01-tile", w);
+    assert.deepEqual(C.admit(9, [w]), ["einstein-tile"]);
+    assert.equal(C.pack("einstein-tile", tile), w);
+    assert.equal(tile.form_id, open.form_id);
+    assert.equal(tile.cycle_step * 32 + tile.wheel_unit * 4 + tile.structure, open.halo);
+  }
   assert.throws(() => C.layoutOfWord(8, 0n), /no words/);
   assert.throws(() => C.layoutOfWord(2, 0n), /byte stream/);
   assert.match(C.problem("einstein-tile-legacy", EXAMPLES["einstein-tile-legacy"].word), /reference only/);

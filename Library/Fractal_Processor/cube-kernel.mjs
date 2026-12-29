@@ -204,7 +204,8 @@ export function foldUp(id, words) {
 }
 
 // ---------------------------------------------------------------- 7. one segment through the cube
-// Kind says which reading a segment uses. A layout with no Kind cannot enter, and nothing is guessed from the bits.
+// Kind says which reading a segment uses. Layouts 9 and 10 have no Kind yet and cannot enter.
+// An RFC 01 tile (layout 8) enters under Kind 9 and is read as layout 1. Nothing is guessed from the bits.
 export const layoutsOfKind = (kind) => Object.values(byId).filter((l) => !l.legacy && l.kinds.includes(kind)).map((l) => l.id);
 export function layoutOfWord(kind, word) {
   const ids = layoutsOfKind(kind);

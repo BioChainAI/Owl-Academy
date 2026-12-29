@@ -41,7 +41,7 @@ What each layout does here:
 | 5 | III Meaning | 1 | Passed through unchanged. |
 | 6 | IV Memory | 1 | The twelve engine states of a node. |
 | 7 | V Carrier | every envelope | The header of a segment. |
-| 8 | RFC 01 tile | none yet | Refused at ingest until it has a Kind. |
+| 8 | RFC 01 tile | 9, read as layout 1 | Enters as an Einstein tile. Layout 1 agrees with it on every fixed bit and names the parts of its open payload. |
 | 9 | Verse tile | none yet | Refused at ingest until it has a Kind. |
 | 10 | Owl codex packet | none yet | Refused at ingest until it has a Kind. |
 | 11 | Style word | 10 | Passed through. Order matters: each points at the next word. |
@@ -733,7 +733,7 @@ Part VIII — What Changed in Revision 2.0
 | `HashCode.Combine` picks the worker | .NET seeds it anew in each process, so affinity is lost on restart | The octree cell picks the worker |
 
 Still open:
-- Layouts 8, 9 and 10 need a registered Kind before they can enter.
+- Layouts 9 and 10 need a registered Kind before they can enter. Layout 8 does not: it travels under Kind 9.
 - A P₄ lane needs a Kind of its own to travel as a segment.
 - FractalOS-runtime's `biochain_job` has no field for the Kind or layout, so a backend cannot tell which of the twelve it was given.
 - Which engine sits on which edge of the cube, and the Memory parity groups, are RFC 04's to decide. The cube offers three sets of four parallel edges.
